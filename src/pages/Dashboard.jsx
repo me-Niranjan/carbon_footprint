@@ -19,7 +19,7 @@ const Dashboard = () => {
   return (
     <div>
       <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1>Your Dashboard</h1>
+        <h1></h1>
         <div className="badge">
           🔥 Streak: {streak} days
         </div>
