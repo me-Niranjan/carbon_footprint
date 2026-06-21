@@ -1,3 +1,5 @@
+import DOMPurify from 'dompurify';
+
 /**
  * Sanitizes numeric input to ensure no malicious injection and valid numbers.
  * @param {string|number} value - The input value.
@@ -13,7 +15,18 @@ export const sanitizeNumericInput = (value) => {
 };
 
 /**
- * Escapes HTML strings to prevent XSS.
+ * Sanitizes string input using DOMPurify to prevent XSS.
+ * @param {string} str - The string to sanitize.
+ * @returns {string} Sanitized string.
+ */
+export const sanitizeString = (str) => {
+  if (!str) return '';
+  // DOMPurify strips out any dangerous HTML tags, attributes, or JS.
+  return DOMPurify.sanitize(String(str).trim());
+};
+
+/**
+ * Escapes HTML strings to prevent XSS (Fallback/lightweight).
  * @param {string} str - The string to escape.
  * @returns {string} Escaped string.
  */

@@ -1,12 +1,12 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
-const Header = () => {
+const Header = React.memo(() => {
   return (
     <header className="main-header" aria-label="Main Navigation">
       <div className="logo flex" style={{ alignItems: 'center', gap: '0.5rem' }}>
         <span style={{ fontSize: '2rem' }} role="img" aria-label="leaf">🌿</span>
-        <h2>Carbonly</h2>
+        <h2 style={{ margin: 0 }}>Carbonly</h2>
       </div>
       <nav className="nav-links">
         <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -24,6 +24,8 @@ const Header = () => {
       </nav>
     </header>
   );
-};
+});
+
+Header.displayName = 'Header';
 
 export default Header;
